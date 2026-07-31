@@ -38,13 +38,13 @@ function applyEffects(player: Player, effects: Record<string, number>) {
 function addTransferChoices(event: EventData, player: Player): EventData {
   const current = clubById(player.clubId);
   const interested = (clubs as Club[])
-    .filter((club) => club.id !== current.id && club.reputation <= player.ovr + 22 && club.reputation >= current.reputation - 12 && club.reputation > current.reputation)
+    .filter((club) => club.id !== current.id && club.reputation > current.reputation && club.reputation <= player.ovr + 10 && club.reputation - current.reputation <= 14)
     .sort((a, b) => a.reputation - b.reputation).slice(0, 2);
   if (!interested.length) return event;
   return {
     ...event,
     choices: [...event.choices, ...interested.map((club) => ({
-      label: `${club.name}으로 이적한다`, description: `${club.league} · OVR ${club.reputation} · 새로운 도전`, effects: { adaptability: 2 }, transferClubId: club.id
+      label: `${club.name}으로 이적한다`, description: `${club.league} · OVR ${club.reputation} · 현재 OVR ${player.ovr}에서 도전 가능한 단계`, effects: { adaptability: 2 }, transferClubId: club.id
     }))]
   };
 }
