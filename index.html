@@ -15,5 +15,37 @@
     });
     new MutationObserver(applyOverallTier).observe(document.getElementById('root'), { childList: true, subtree: true, characterData: true });
     applyOverallTier();
+  </script><script>
+    const textOf = (selector) => document.querySelector(selector)?.textContent?.trim() || '-';
+    const showSharePreview = () => {
+      document.querySelector('.share-backdrop')?.remove();
+      const stats = [...document.querySelectorAll('.final-stats > div')].map((item) => ({ value: item.querySelector('b')?.textContent?.trim() || '-', label: item.querySelector('span')?.textContent?.trim() || '' }));
+      const titles = [...document.querySelectorAll('.title-list span')].map((item) => item.textContent?.trim()).filter(Boolean);
+      const score = textOf('.final-score strong');
+      const club = textOf('.final-score small');
+      const modal = document.createElement('div');
+      modal.className = 'share-backdrop';
+      modal.innerHTML = '<section class="share-modal" role="dialog" aria-label="커리어 결과 미리보기"><button class="share-close" aria-label="닫기">×</button><p class="eyebrow">CAREER COMPLETE</p><h2>당신의 커리어 한 장</h2><div class="share-card"><div class="share-card-top"><div class="share-score"><small>CAREER SCORE</small><b>' + score + '</b><span>OVR·골·국대 출장 기반</span></div><div class="share-club"><strong>' + club + '</strong><small>' + textOf('.ending .eyebrow') + '</small></div></div><div class="share-stat-grid">' + stats.map((item) => '<div><b>' + item.value + '</b><span>' + item.label + '</span></div>').join('') + '</div><div class="share-honours"><small>HONOURS</small><strong>' + (titles.length ? titles.join('  ') : '아직 타이틀 없음') + '</strong></div><div class="share-footer">ONE MORE CAREER · YOUR STORY IS COMPLETE</div></div><p class="score-note">커리어 스코어 = OVR×10 + 골×3 + 국가대표 출장×2</p><div class="share-actions"><button class="share-save">이 카드 저장</button><button class="share-cancel">닫기</button></div></section>';
+      document.body.appendChild(modal);
+      const close = () => modal.remove();
+      modal.querySelector('.share-close').addEventListener('click', close);
+      modal.querySelector('.share-cancel').addEventListener('click', close);
+      modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
+      modal.querySelector('.share-save').addEventListener('click', () => {
+        const canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 1200;
+        const ctx = canvas.getContext('2d'); if (!ctx) return;
+        ctx.fillStyle = '#101419'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#e8ff62'; ctx.font = '700 28px Arial'; ctx.fillText('ONE MORE CAREER', 60, 70);
+        ctx.fillStyle = '#ffffff'; ctx.font = '700 48px Arial'; ctx.fillText('CAREER COMPLETE', 60, 150);
+        ctx.fillStyle = '#e8ff62'; ctx.font = '700 92px Arial'; ctx.fillText(score, 60, 290);
+        ctx.fillStyle = '#9ca6ad'; ctx.font = '22px Arial'; ctx.fillText('CAREER SCORE', 65, 330); ctx.fillText(club, 60, 390);
+        let y = 480; stats.forEach((item, index) => { const x = index % 2 ? 480 : 60; if (index % 2 === 0 && index > 0) y += 110; ctx.fillStyle = '#ffffff'; ctx.font = '700 34px Arial'; ctx.fillText(item.value, x, y); ctx.fillStyle = '#89949a'; ctx.font = '16px Arial'; ctx.fillText(item.label, x, y + 28); });
+        ctx.fillStyle = '#e8ff62'; ctx.font = '18px Arial'; ctx.fillText('HONOURS', 60, 760); ctx.fillStyle = '#ffffff'; ctx.font = '22px Arial'; ctx.fillText(titles.length ? titles.join('  ') : '아직 타이틀 없음', 60, 805); ctx.fillStyle = '#89949a'; ctx.font = '16px Arial'; ctx.fillText('커리어 스코어 = OVR×10 + 골×3 + 국가대표 출장×2', 60, 1090);
+        const link = document.createElement('a'); link.download = 'one-more-career-summary.png'; link.href = canvas.toDataURL('image/png'); link.click();
+      });
+    };
+    const bindEnding = () => { const button = document.querySelector('.ending-actions .primary'); if (!button || button.dataset.previewBound) return; button.dataset.previewBound = '1'; button.addEventListener('click', (event) => { event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation(); showSharePreview(); }, true); };
+    new MutationObserver(bindEnding).observe(document.getElementById('root'), { childList: true, subtree: true });
+    bindEnding();
   </script></body>
 </html>
