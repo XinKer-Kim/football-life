@@ -2,7 +2,7 @@
   "totalTurns": 50,
   "startingYear": 2026,
   "retirementAge": 40,
-  "startingClubId": "seoul-youth",
+  "startingClubId": "seoul",
   "baseSalary": 12000000,
   "positionDefaults": { "FW": 62, "MF": 60, "DF": 58, "GK": 56 }
 }
