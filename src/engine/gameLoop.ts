@@ -64,8 +64,10 @@ export function resolveTurn(game: GameState, choiceIndex: number): GameState {
     p.salary = Math.round(p.salary * (1 + Math.max(0, target.reputation - previousClub.reputation) / 100));
   }
   g.turn += 1;
-  p.age = 16 + Math.floor(g.turn / 2);
-  g.year = config.startingYear + Math.floor(g.turn / 2);
+  // 한 나이는 두 턴을 사용한다. 화면에서는 두 턴을 나이별로 합산한다.
+  const careerYear = Math.floor((g.turn - 1) / 2);
+  p.age = 16 + careerYear;
+  g.year = config.startingYear + careerYear;
   g.half = g.turn % 2 ? '겨울' : '여름';
   const growth = Math.max(0, Math.round((p.potential - p.ovr) / 10) + (p.professionalism > 65 ? 1 : 0) - (p.age > 28 ? 1 : 0));
   p.ovr = clamp(p.ovr + growth, 1, 99);
@@ -86,6 +88,13 @@ export function resolveTurn(game: GameState, choiceIndex: number): GameState {
   const rating = clamp(Math.round(6.4 + (p.ovr - 60) / 30 + Math.random() * 1.2), 5, 9.9);
   g.history.push({ year: g.year, half: g.half, age: p.age, club: current.name, clubId: current.id, ovr: p.ovr, appearances, goals: p.goals, assists: p.assists, rating, action: `${choice.label} · ${success ? '성공' : '실패'}` });
   g.log.unshift(`${g.year} ${g.half} · ${choice.label}${choice.transferClubId ? ` · ${current.name} 합류` : ''}`);
+  const latest = g.history[g.history.length - 1];
+  const beforeLatest = g.history[g.history.length - 2];
+  if (latest && beforeLatest && latest.age === beforeLatest.age) {
+    latest.appearances += beforeLatest.appearances;
+    latest.rating = Number(((latest.rating + beforeLatest.rating) / 2).toFixed(1));
+    g.history.splice(g.history.length - 2, 1);
+  }
   if (p.age >= config.retirementAge || g.turn >= config.totalTurns) { g.ended = true; return g; }
   g.currentEvent = addTransferChoices(pick(events as EventData[]), p);
   return g;
