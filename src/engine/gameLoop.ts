@@ -95,6 +95,12 @@ export function resolveTurn(game: GameState, choiceIndex: number): GameState {
     latest.rating = Number(((latest.rating + beforeLatest.rating) / 2).toFixed(1));
     g.history.splice(g.history.length - 2, 1);
   }
+  if (latest) {
+    const recordedGoals = g.history.filter((entry) => entry !== latest).reduce((sum, entry) => sum + entry.goals, 0);
+    const recordedAssists = g.history.filter((entry) => entry !== latest).reduce((sum, entry) => sum + entry.assists, 0);
+    latest.goals = Math.max(0, p.goals - recordedGoals);
+    latest.assists = Math.max(0, p.assists - recordedAssists);
+  }
   if (p.age >= config.retirementAge || g.turn >= config.totalTurns) { g.ended = true; return g; }
   g.currentEvent = addTransferChoices(pick(events as EventData[]), p);
   return g;
