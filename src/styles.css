@@ -13,6 +13,13 @@
 .compact-path .path-row{font-size:11px}
 .compact-path .path-row.current{background:#202a25}
 .compact-path .path-club b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overall{border:1px solid transparent;border-radius:10px;padding:13px 15px;margin-top:28px}
+.overall strong{font-size:42px}
+.overall.tier-base{background:#1a2026;border-color:#38434b}
+.overall.tier-bronze{background:linear-gradient(135deg,#5b422e,#2b211a);border-color:#b97943}
+.overall.tier-silver{background:linear-gradient(135deg,#68747d,#30383e);border-color:#b8c4ca}
+.overall.tier-gold{background:linear-gradient(135deg,#866b2e,#382b13);border-color:#e4bb43}
+.overall.tier-diamond{background:linear-gradient(135deg,#315d72,#182b37);border-color:#72ddff;box-shadow:0 0 18px #3db8d644}
 
 @media(max-width:800px){
   .topbar{height:62px}
