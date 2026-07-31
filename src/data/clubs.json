@@ -1,12 +1,12 @@
 [
-  { "id": "seoul-youth", "name": "서울 유나이티드", "short": "SEO", "country": "대한민국", "league": "K League 1", "reputation": 54, "color": "#f04f3c" },
-  { "id": "busan", "name": "부산 웨이브", "short": "BUS", "country": "대한민국", "league": "K League 1", "reputation": 48, "color": "#2477d9" },
-  { "id": "suwon", "name": "수원 블루윙즈", "short": "SUW", "country": "대한민국", "league": "K League 1", "reputation": 61, "color": "#2864b5" },
-  { "id": "tokyo", "name": "도쿄 아틀레틱", "short": "TOK", "country": "일본", "league": "J1 League", "reputation": 68, "color": "#e83f68" },
-  { "id": "ajax", "name": "AFC 암스테르담", "short": "AFC", "country": "네덜란드", "league": "Eredivisie", "reputation": 76, "color": "#d71920" },
-  { "id": "sevilla", "name": "세비야 CF", "short": "SEV", "country": "스페인", "league": "La Liga", "reputation": 84, "color": "#c92f36" },
-  { "id": "munich", "name": "뮌헨 로열", "short": "MUN", "country": "독일", "league": "Bundesliga", "reputation": 93, "color": "#c62036" },
-  { "id": "london", "name": "런던 시티", "short": "LON", "country": "잉글랜드", "league": "Premier League", "reputation": 96, "color": "#5143a5" },
-  { "id": "milan", "name": "밀라노 로쏘", "short": "MIL", "country": "이탈리아", "league": "Serie A", "reputation": 88, "color": "#c52b30" },
-  { "id": "lisbon", "name": "리스본 스포르팅", "short": "LIS", "country": "포르투갈", "league": "Liga Portugal", "reputation": 72, "color": "#129467" }
+  { "id": "seoul", "name": "FC 서울", "short": "SEO", "country": "대한민국", "league": "K League 1", "reputation": 54, "color": "#e3293b", "logo": "https://upload.wikimedia.org/wikipedia/en/4/42/FC_Seoul_logo.svg" },
+  { "id": "busan", "name": "부산 아이파크", "short": "BUS", "country": "대한민국", "league": "K League 2", "reputation": 48, "color": "#e33b32", "logo": "https://upload.wikimedia.org/wikipedia/en/7/7a/Busan_IPark_logo.svg" },
+  { "id": "suwon", "name": "수원 삼성 블루윙즈", "short": "SUW", "country": "대한민국", "league": "K League 1", "reputation": 61, "color": "#2257a7", "logo": "https://upload.wikimedia.org/wikipedia/en/9/94/Suwon_Samsung_Bluewings_logo.svg" },
+  { "id": "tokyo", "name": "FC 도쿄", "short": "TOK", "country": "일본", "league": "J1 League", "reputation": 68, "color": "#1b4ca1", "logo": "https://upload.wikimedia.org/wikipedia/en/0/0d/FC_Tokyo_logo.svg" },
+  { "id": "ajax", "name": "AFC 아약스", "short": "AJA", "country": "네덜란드", "league": "Eredivisie", "reputation": 76, "color": "#d71920", "logo": "https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg" },
+  { "id": "sevilla", "name": "세비야 FC", "short": "SEV", "country": "스페인", "league": "La Liga", "reputation": 84, "color": "#d22e38", "logo": "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg" },
+  { "id": "munich", "name": "바이에른 뮌헨", "short": "FCB", "country": "독일", "league": "Bundesliga", "reputation": 93, "color": "#dc052d", "logo": "https://upload.wikimedia.org/wikipedia/en/1/1f/FC_Bayern_Munich_logo_%282017%29.svg" },
+  { "id": "london", "name": "맨체스터 시티", "short": "MCI", "country": "잉글랜드", "league": "Premier League", "reputation": 96, "color": "#6cabdd", "logo": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" },
+  { "id": "milan", "name": "AC 밀란", "short": "ACM", "country": "이탈리아", "league": "Serie A", "reputation": 88, "color": "#c8102e", "logo": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg" },
+  { "id": "lisbon", "name": "스포르팅 CP", "short": "SCP", "country": "포르투갈", "league": "Liga Portugal", "reputation": 72, "color": "#00843d", "logo": "https://upload.wikimedia.org/wikipedia/en/3/3e/Sporting_Clube_de_Portugal_crest.svg" }
 ]
