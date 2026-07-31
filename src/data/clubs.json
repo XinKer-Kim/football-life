@@ -1,0 +1,12 @@
+[
+  { "id": "seoul-youth", "name": "서울 유나이티드", "short": "SEO", "country": "대한민국", "league": "K League 1", "reputation": 54, "color": "#f04f3c" },
+  { "id": "busan", "name": "부산 웨이브", "short": "BUS", "country": "대한민국", "league": "K League 1", "reputation": 48, "color": "#2477d9" },
+  { "id": "suwon", "name": "수원 블루윙즈", "short": "SUW", "country": "대한민국", "league": "K League 1", "reputation": 61, "color": "#2864b5" },
+  { "id": "tokyo", "name": "도쿄 아틀레틱", "short": "TOK", "country": "일본", "league": "J1 League", "reputation": 68, "color": "#e83f68" },
+  { "id": "ajax", "name": "AFC 암스테르담", "short": "AFC", "country": "네덜란드", "league": "Eredivisie", "reputation": 76, "color": "#d71920" },
+  { "id": "sevilla", "name": "세비야 CF", "short": "SEV", "country": "스페인", "league": "La Liga", "reputation": 84, "color": "#c92f36" },
+  { "id": "munich", "name": "뮌헨 로열", "short": "MUN", "country": "독일", "league": "Bundesliga", "reputation": 93, "color": "#c62036" },
+  { "id": "london", "name": "런던 시티", "short": "LON", "country": "잉글랜드", "league": "Premier League", "reputation": 96, "color": "#5143a5" },
+  { "id": "milan", "name": "밀라노 로쏘", "short": "MIL", "country": "이탈리아", "league": "Serie A", "reputation": 88, "color": "#c52b30" },
+  { "id": "lisbon", "name": "리스본 스포르팅", "short": "LIS", "country": "포르투갈", "league": "Liga Portugal", "reputation": 72, "color": "#129467" }
+]
